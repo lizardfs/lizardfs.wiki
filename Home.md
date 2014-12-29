@@ -2,7 +2,7 @@
 
 LizardFS (http://lizardfs.com/) is a distributed, scalable, fault-tolerant and highly available file
 system. It allows users to combine disk space located on many servers into a single name space which
-is visible on Unix-like and Windows systems in the same way as other file systems. LizardFS makes files
+is visible on Unix-like systems in the same way as other file systems. LizardFS makes files
 secure by keeping all the data in many replicas spread over available servers. It can be used also to build an affordable storage, because it runs without any problems on commodity hardware.
 
 Disk and server failures are handled transparently without any downtime or loss of data. If storage
