@@ -10,4 +10,4 @@ requirements grow, it’s possible to scale an existing LizardFS installation ju
 because it continuously takes care of balancing disk usage across all connected nodes. Removing
 servers is as easy as adding a new one.
 
-More information about features can be found in the [LizardFS Whitepaper](http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf).
+More information about features provided by LizardFS can be found in the [LizardFS Whitepaper](http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf).
