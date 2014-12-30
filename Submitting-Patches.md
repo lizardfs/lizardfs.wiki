@@ -12,7 +12,7 @@ There are some rules which we enforce for this repository:
         `mount: Fix returning wrong file length after truncate`  
         `ha-cluster: Make the cluster manager more user friendly`  
         `admin: Rename lizardfs-probe to lizardfs-admin`  
-        `master,mount: Add option allowing non-root users to use meta`
+        `master,mount: Add option allowing non-root users to use meta`  
         `doc: Fix inconsistencies in ha-cluster README`  
         `master: Clean up code in chunks.cc`  
         `master, metalogger: Fix memory leak found by valgrind`  
