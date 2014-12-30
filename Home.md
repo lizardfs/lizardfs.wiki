@@ -12,6 +12,6 @@ servers is as easy as adding a new one.
 
 ## Other sources of information
 
-* More information about features provided by LizardFS can be found in the [LizardFS Whitepaper](http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf).
-* You can receive release announcements, ask questions and take part in discussion using an official mailing list: http://sourceforge.net/p/lizardfs/mailman/lizardfs-users/
-* There is an IRC channel available, try `#lizardfs` on FreeNode.
+* More information about features provided by LizardFS can be found in the [**LizardFS Whitepaper**](http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf).
+* You can receive release announcements, ask questions and take part in discussion using an official **mailing list**: http://sourceforge.net/p/lizardfs/mailman/lizardfs-users/
+* There is an **IRC channel** available, try `#lizardfs` on FreeNode.
