@@ -18,8 +18,8 @@ There are some rules which we enforce for this repository:
         `master, metalogger: Fix memory leak found by valgrind`  
         `utils: Fix handling LIZ_MATOCL_METADATASERVER_STATUS in wireshark`  
         `tests: Refactor add_metadata_server_ function`
-    * After the summary there has to be a blank line followed by the rest of the commit message, wrapped at 72 or 80 characters, possibly containing multiple paragraphs. It should contain a comprehensive information about what and how the commit actually changes, why this change is being done, why this is the right way to do this, how to replicate bugs fixed be it. Put all the information required to review the commit there. Generally, we recommend following the same rules as suggested by maintainers of OpenStack here: https://wiki.openstack.org/wiki/GitCommitMessages#Information_in_commit_messages. Before creating your first commit messages, read the `git log` and to follow any good practices found there.
+    * After the summary there has to be a blank line followed by the rest of the commit message, wrapped at 72 or 80 characters, possibly containing multiple paragraphs. It should contain a comprehensive information about what and how the commit actually changes, why this change is being done, why this is the right way to do this, how to replicate bugs fixed be it. Put all the information required to review the commit there. Generally, we recommend following the same rules as suggested by maintainers of OpenStack here: https://wiki.openstack.org/wiki/GitCommitMessages#Information_in_commit_messages. Before creating your first commit messages, read the `git log` and try to follow any good practices found there.
     * Most of the review process of LizardFS is done using Gerrit (http://cr.skytechnology.pl:8081/) and this is why most changes include a `Change-Id:` tag. You don't need it for changes committed via Pull Requests.
-* When changing anything already documented, also update manpages.
-* New features have be cover by out test suite and documented in manpages.
+* When changing anything already documented, also update man pages.
+* New features have to be covered by our test suite and documented in man pages.
 * For bug fixes it's recommended to provide a test which verifies if the bug is indeed fixed.
