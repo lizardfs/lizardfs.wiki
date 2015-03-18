@@ -21,7 +21,8 @@ Simple example for the purposes of this guide:
 | 3x        | chunk server    | 192.168.16.10-12 |          |
 | 1x        | shadow master   | 192.168.16.101   |          |
 | 1x        | metalogger      | 192.168.16.10    | Coexists with chunk server 1 |
-| ...       | clients         | 192.168.18.*     |                              |
+| 1x        | cgi server      | 192.168.16.11    | Coexists with chunk server 2 |
+| ...       | clients         | 192.168.18.*     |          |
 
 Follow steps below to run the desired configuration on your machines.
 
@@ -128,3 +129,99 @@ Follow the instructions from http://lizardfs.com/download/
   `service lizardfs-chunkserver start`
 
   and congratulate yourself on launching your first LizardFS chunk server.
+
+# Shadow master installation
+
+* Follow steps for installing master server.
+
+* Add mfsmaster entry to /etc/hosts, as in chunkserver steps.
+
+* Add this line to master's config (mfsmaster.cfg):
+
+  `PERSONALITY=shadow`
+
+* Run master service.
+
+  You now possess a shadow master server which makes your data much safer.
+
+# Metalogger installation
+
+* Install metalogger package:
+
+ `$ apt-get install lizardfs-metalogger` for Debian/Ubuntu
+
+ `$ yum install lizardfs-metalogger` for CentOS/RedHat
+
+* Fill configuration files with appropriate values. It involves setting up:
+ - mfsmetalogger.cfg file
+    - Metalogger config. Ref: `$ man mfsmetalogger.cfg`
+
+ Sample configuration files can be found in /etc/mfs/*.dist
+
+ For our example configuration, mfsmetalogger.cfg may remain unchanged.
+
+* Allow metalogger to be run as service by editing /etc/default/lizardfs-metalogger file:
+
+  `LIZARDFSMETALOGGER_ENABLE=true`
+
+* Run your metalogger
+
+  `service lizardfs-metalogger start`
+
+# Cgi server installation
+
+ Cgi server offers Web-based GUI that presents LizardFS status and various statistics.
+
+* Install cgi-server package:
+
+ `$ apt-get install lizardfs-cgiserv` for Debian/Ubuntu
+
+ `$ yum install lizardfs-cgiserv` for CentOS/RedHat
+
+* Set mfsmaster host in /etc/hosts file. For our example configuration it would be:
+
+  `192.168.16.100 mfsmaster`
+
+* Web interface is now available.
+
+  Assuming that lizardfs-cgiserv is installed on machine 192.168.10.11, you can access LizardFS panel at http://192.168.10.11:9425
+
+# Connecting clients to LizardFS installation
+
+ The most exciting part of this tutorial - you will finally be able to store files on your installation!
+
+* Install client package:
+
+ `$ apt-get install lizardfs-client` for Debian/Ubuntu
+
+ `$ yum install lizardfs-client` for CentOS/RedHat
+
+* Set mfsmaster host in /etc/hosts file. For our example configuration it would be:
+
+  `192.168.16.100 mfsmaster`
+
+* Create a mountpoint:
+  ```
+  mkdir /mnt/lizardfs
+  mfsmount /mnt/lizardfs
+   ```
+
+* That's it.
+
+ You can now store your files on your brand new installation.
+
+ See `man mfsmount` or `mfsmount -h` for more advanced mount options.
+
+# Command line administration
+
+* Install administration tools package:
+
+ `$ apt-get install lizardfs-adm` for Debian/Ubuntu
+
+ `$ yum install lizardfs-adm` for CentOS/RedHat
+
+* See variety of options by running those commands:
+
+ `$ lizardfs-probe -h`
+
+ `$ lizardfs-admin -h`
