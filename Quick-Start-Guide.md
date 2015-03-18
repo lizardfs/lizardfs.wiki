@@ -1,3 +1,11 @@
+# [UNDER CONSTRUCTION]
+
+# Example configurations
+
+You can find example configurations in LizardFS official whitepaper:
+
+http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf
+
 # Add LizardFS packages to your repository
 
 Follow the instructions from http://lizardfs.com/download/
@@ -12,10 +20,9 @@ Follow the instructions from http://lizardfs.com/download/
 
 
 * Fill configuration files with appropriate values. It involves setting up:
- - mfsexports.cfg file
+ - mfsexports.cfg file (Ref: `$ man mfsexports.cfg`)
+ - mfsmaster.cfg file (Ref: `$ man mfsmaster.cfg`)
  - empty metadata.mfs file
- - mfsmaster.cfg file
-
 
  Sample configuration files can be found in /etc/mfs/*.dist
 
@@ -25,15 +32,36 @@ Follow the instructions from http://lizardfs.com/download/
 
  and follow the instructions util you manage to initialize mfsmaster daemon properly.
 
- Explore configuration variables for master by looking into mfsmaster man pages:
-
- `$ man mfsmaster.cfg`
-
- `$ man mfsmaster`
-
 * Seeing
 
   `[ OK ] mfsmaster daemon initialized properly`
 
-means you have just started your first LizardFS master server!
+  means you have launched your first instance of LizardFS master server!
+
+  You can now stop master server by typing
+
+  `$ mfsmaster stop`
+
+
+* In order to use lizardfs-master as a service, edit /etc/default/lizardfs-master and set
+
+  `LIZARDFSMASTER_ENABLE=true`
+
+   After this operation, you can launch LizardFS master daemon:
+
+   `$ service lizardfs-master start`
+
+*  Explore master's capabilities by looking into mfsmaster man pages:
+
+   `$ man mfsmaster`
+
+# Chunk server installation
+
+* Install chunk server package:
+
+ `$ apt-get install lizardfs-chunkserver` for Debian/Ubuntu
+
+ `$ yum install lizardfs-chunkserver` for CentOS/RedHat
+
+* to be continued...
 
