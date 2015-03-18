@@ -19,8 +19,9 @@ Simple example for the purposes of this guide:
 | ----------|:--------------- |:----------------:|:---------|
 | 1x        | master server   | 192.168.16.100   |          |
 | 3x        | chunk server    | 192.168.16.10-12 |          |
-| 1x        | shadow master   | 192.168.16.200   |          |
+| 1x        | shadow master   | 192.168.16.101   |          |
 | 1x        | metalogger      | 192.168.16.10    | Coexists with chunk server 1 |
+| ...       | clients         | 192.168.16.2*    |                              |
 
 Follow steps below to run the desired configuration on your machines.
 
@@ -38,9 +39,12 @@ Follow the instructions from http://lizardfs.com/download/
 
 
 * Fill configuration files with appropriate values. It involves setting up:
- - mfsexports.cfg file (Ref: `$ man mfsexports.cfg`)
- - mfsmaster.cfg file (Ref: `$ man mfsmaster.cfg`)
+ - mfsmaster.cfg file
+    - Master config. Ref: `$ man mfsmaster.cfg`
+ - mfsexports.cfg file
+    - Mountpoint locations configuration. Ref: `$ man mfsexports.cfg`
  - empty metadata.mfs file
+    - Needed to indicate that this is a fresh installation.
 
  Sample configuration files can be found in /etc/mfs/*.dist
 
@@ -81,5 +85,17 @@ Follow the instructions from http://lizardfs.com/download/
 
  `$ yum install lizardfs-chunkserver` for CentOS/RedHat
 
-* to be continued...
+* Fill configuration files with appropriate values. It involves setting up:
+ - mfschunkserver.cfg file
+    - Chunk server config. Ref: `$ man mfschunkserver.cfg`
+ - mfshdd.cfg file (Ref: `$ man mfshdd.cfg`)
+    - Hard drive locations. Ref: `$man mfshdd.cfg`
 
+ Sample configuration files can be found in /etc/mfs/*.dist
+
+  By default, chunk server uses "mfsmaster" host as LizardFS master's address. It is advised to set
+  it up in /etc/hosts file. For example configuration mentioned at the top, /etc/hosts should include this line:
+
+  `192.168.16.100 mfsmaster`
+
+  
