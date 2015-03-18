@@ -6,7 +6,7 @@ You can find example configurations in LizardFS whitepaper:
 http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf
 
 Important notes:
- - Master server works best on a dedicated machine, preferably with SSD drive
+ - Master server works best on a dedicated machine, preferably with fast CPU, SSD drive and at least 32 GB of RAM
  - Chunk server works best with at least one dedicated disk
  - **NEVER EVER put a metalogger on the same machine as the master server, it's a terrible idea**
  - It is fine, however, to install a metalogger along with a chunk server
