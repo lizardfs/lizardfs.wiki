@@ -7,7 +7,7 @@ http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf
 
 Important notes:
  - Master server works best on a dedicated machine, preferably with SSD drive
- - Several chunk servers can be run on the same machine as long as each one has it's dedicated disk
+ - Chunk server works best with at least one dedicated disk
  - **NEVER EVER put a metalogger on the same machine as the master server, it's a terrible idea**
  - It is fine, however, to install a metalogger along with a chunk server
  - Increase your data safety by using shadow master servers
