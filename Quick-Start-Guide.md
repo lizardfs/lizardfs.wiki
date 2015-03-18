@@ -21,7 +21,7 @@ Simple example for the purposes of this guide:
 | 3x        | chunk server    | 192.168.16.10-12 |          |
 | 1x        | shadow master   | 192.168.16.101   |          |
 | 1x        | metalogger      | 192.168.16.10    | Coexists with chunk server 1 |
-| ...       | clients         | 192.168.16.2*    |                              |
+| ...       | clients         | 192.168.18.*     |                              |
 
 Follow steps below to run the desired configuration on your machines.
 
@@ -38,7 +38,9 @@ Follow the instructions from http://lizardfs.com/download/
  `$ yum install lizardfs-master` for CentOS/RedHat
 
 
-* Fill configuration files with appropriate values. It involves setting up:
+* Fill configuration files with appropriate values.
+
+ It involves setting up:
  - mfsmaster.cfg file
     - Master config. Ref: `$ man mfsmaster.cfg`
  - mfsexports.cfg file
@@ -48,30 +50,32 @@ Follow the instructions from http://lizardfs.com/download/
 
  Sample configuration files can be found in /etc/mfs/*.dist
 
- In order to fill configuration files step by step, just run:
+* Example configuration
 
- `$ mfsmaster`
+  In our example configuration, mfsmaster.cfg can remain untouched.
 
- and follow the instructions util you manage to initialize mfsmaster daemon properly.
+  In order to let clients from IP range 192.168.18.* read and write to our installation,
+  add this line to mfsexports.cfg:
 
-* Seeing
+   `192.168.18.0/24    /    rw,alldirs,maproot=0`
 
-  `[ OK ] mfsmaster daemon initialized properly`
+  Creating empty metadata file can be achieved with this command:
 
-  means you have launched your first instance of LizardFS master server!
+  `cp /etc/mfs/metadata.mfs.empty /etc/mfs/metadata.mfs`
 
-  You can now stop master server by typing
-
-  `$ mfsmaster stop`
-
-
-* In order to use lizardfs-master as a service, edit /etc/default/lizardfs-master file and set
+* In order to use lizardfs-master as a service (recommended), edit /etc/default/lizardfs-master file and set
 
   `LIZARDFSMASTER_ENABLE=true`
 
    After this operation, you can launch LizardFS master daemon:
 
-   `$ service lizardfs-master start`
+    `$ service lizardfs-master start`
+
+* Seeing
+
+   `[ OK ] mfsmaster daemon initialized properly`
+
+  means you have launched your first instance of LizardFS master server!
 
 *  Explore master's capabilities by looking into mfsmaster man pages:
 
@@ -88,7 +92,7 @@ Follow the instructions from http://lizardfs.com/download/
 * Fill configuration files with appropriate values. It involves setting up:
  - mfschunkserver.cfg file
     - Chunk server config. Ref: `$ man mfschunkserver.cfg`
- - mfshdd.cfg file (Ref: `$ man mfshdd.cfg`)
+ - mfshdd.cfg file
     - Hard drive locations. Ref: `$man mfshdd.cfg`
 
  Sample configuration files can be found in /etc/mfs/*.dist
@@ -98,4 +102,29 @@ Follow the instructions from http://lizardfs.com/download/
 
   `192.168.16.100 mfsmaster`
 
-  
+  mfshdd.cfg file is needed to indicate mountpoints of hard drives for your chunkserver.
+  Assuming that there are 2 disks mounted at /mnt/chunk1 and /mnt/chunk2 locations,
+  your mfshdd.cfg file should look like this:
+
+  ```
+  /mnt/chunk1
+  /mnt/chunk2
+  ```
+
+  Remember that chunk servers are run as user **mfs**, so directories above need appropriate permissions:
+
+  ```
+  chown -R mfs:mfs /mnt/chunk1
+  chown -R mfs:mfs /mnt/chunk2
+  ```
+
+* Allow chunk server to be run as a server
+
+   As before, it can be achieved by editing /etc/default/lizardfs-chunkserver file:
+   `MFSCHUNKSERVER_ENABLE=true`
+
+* Type
+
+  `service lizardfs-chunkserver start`
+
+  and congratulate yourself on launching your first LizardFS chunk server.
