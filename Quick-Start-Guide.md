@@ -43,7 +43,7 @@ Follow the instructions from http://lizardfs.com/download/
   `$ mfsmaster stop`
 
 
-* In order to use lizardfs-master as a service, edit /etc/default/lizardfs-master and set
+* In order to use lizardfs-master as a service, edit /etc/default/lizardfs-master file and set
 
   `LIZARDFSMASTER_ENABLE=true`
 
