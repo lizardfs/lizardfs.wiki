@@ -224,4 +224,4 @@ Follow the instructions from http://lizardfs.com/download/
 
  `$ lizardfs-probe -h` - soon to be obsolete
 
- `$ lizardfs-admin -h`
+ `$ lizardfs-admin -h` - soon to be released
