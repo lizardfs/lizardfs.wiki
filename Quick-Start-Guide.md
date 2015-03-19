@@ -222,4 +222,5 @@ Follow the instructions from http://lizardfs.com/download/
 
 * See variety of options by running those commands:
 
+ `$ lizardfs-probe -h` - soon to be obsolote
  `$ lizardfs-admin -h`
