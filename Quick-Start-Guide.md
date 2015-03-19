@@ -222,5 +222,6 @@ Follow the instructions from http://lizardfs.com/download/
 
 * See variety of options by running those commands:
 
- `$ lizardfs-probe -h` - soon to be obsolote
+ `$ lizardfs-probe -h` - soon to be obsolete
+
  `$ lizardfs-admin -h`
