@@ -41,15 +41,25 @@ Follow the instructions from http://lizardfs.com/download/
 
 * Fill configuration files with appropriate values.
 
- It involves setting up:
+ It involves setting up following configuration files in `/etc/mfs` directory:
  - mfsmaster.cfg file
     - Master config. Ref: `$ man mfsmaster.cfg`
  - mfsexports.cfg file
     - Mountpoint locations configuration. Ref: `$ man mfsexports.cfg`
- - empty metadata.mfs file
-    - Needed to indicate that this is a fresh installation.
+ - mfsgoals.cfg file [optional]
+    - Replication goals configuration file. Ref: `$ man mfsgoals.cfg`
+ - mfstopology.cfg file [optional]
+    - LizardFS network topology definitions. Ref: `$ man mfstopology.cfg`
 
- Sample configuration files can be found in /etc/mfs/*.dist
+ Sample configuration files can be found in `/etc/mfs/*.dist`
+
+* Prepare data directory `/var/lib/mfs` 
+
+ Create empty metadata.mfs file.
+
+  `$ cp /var/lib/mfs/metadata.mfs.empty /var/lib/mfs/metadata.mfs`
+
+ Data directory will contain all changelogs and metadata files of your installation.
 
 * Example configuration
 
@@ -62,7 +72,7 @@ Follow the instructions from http://lizardfs.com/download/
 
   Creating empty metadata file can be achieved with this command:
 
-  `cp /etc/mfs/metadata.mfs.empty /etc/mfs/metadata.mfs`
+  `$ cp /var/lib/mfs/metadata.mfs.empty /var/lib/mfs/metadata.mfs`
 
 * In order to use lizardfs-master as a service (recommended), edit /etc/default/lizardfs-master file and set
 
@@ -90,21 +100,23 @@ Follow the instructions from http://lizardfs.com/download/
 
  `$ yum install lizardfs-chunkserver` for CentOS/RedHat
 
-* Fill configuration files with appropriate values. It involves setting up:
+* Fill configuration files with appropriate values.
+
+ It involves setting up following configuration files in `/etc/mfs` directory:
  - mfschunkserver.cfg file
     - Chunk server config. Ref: `$ man mfschunkserver.cfg`
  - mfshdd.cfg file
-    - Hard drive locations. Ref: `$man mfshdd.cfg`
+    - Hard drive locations. Ref: `$ man mfshdd.cfg`
 
- Sample configuration files can be found in /etc/mfs/*.dist
+ Sample configuration files can be found in `/etc/mfs/*.dist`
 
   By default, chunk server uses "mfsmaster" host as LizardFS master's address. It is advised to set
-  it up in /etc/hosts file. For example configuration mentioned at the top, /etc/hosts should include this line:
+  it up in `/etc/hosts` file. For example configuration mentioned at the top, `/etc/hosts` should include this line:
 
   `192.168.16.100 mfsmaster`
 
   mfshdd.cfg file is needed to indicate mountpoints of hard drives for your chunkserver.
-  Assuming that there are 2 disks mounted at /mnt/chunk1 and /mnt/chunk2 locations,
+  Assuming that there are 2 disks mounted at `/mnt/chunk1` and `/mnt/chunk2` locations,
   your mfshdd.cfg file should look like this:
 
   ```
@@ -115,18 +127,19 @@ Follow the instructions from http://lizardfs.com/download/
   Remember that chunk servers are run as user **mfs**, so directories above need appropriate permissions:
 
   ```
-  chown -R mfs:mfs /mnt/chunk1
-  chown -R mfs:mfs /mnt/chunk2
+  $ chown -R mfs:mfs /mnt/chunk1
+  $ chown -R mfs:mfs /mnt/chunk2
   ```
 
-* Allow chunk server to be run as a server
+* Allow chunk server to be run as a service
 
-   As before, it can be achieved by editing /etc/default/lizardfs-chunkserver file:
-   `MFSCHUNKSERVER_ENABLE=true`
+   As before, it can be achieved by editing `/etc/default/lizardfs-chunkserver` file:
+
+   `LIZARDFSCHUNKSERVER_ENABLE=true`
 
 * Type
 
-  `service lizardfs-chunkserver start`
+  `$ service lizardfs-chunkserver start`
 
   and congratulate yourself on launching your first LizardFS chunk server.
 
@@ -134,7 +147,7 @@ Follow the instructions from http://lizardfs.com/download/
 
 * Follow steps for installing master server.
 
-* Add mfsmaster entry to /etc/hosts, as in chunkserver steps.
+* Add mfsmaster entry to `/etc/hosts`, as in chunkserver steps.
 
 * Add this line to master's config (mfsmaster.cfg):
 
@@ -142,7 +155,8 @@ Follow the instructions from http://lizardfs.com/download/
 
 * Run master service.
 
-  You now possess a shadow master server which makes your data much safer.
+  You now possess a shadow master server which makes your data much safer,
+  ie. all data files from master server are also saved by shadow master.
 
 # Metalogger installation
 
@@ -152,21 +166,24 @@ Follow the instructions from http://lizardfs.com/download/
 
  `$ yum install lizardfs-metalogger` for CentOS/RedHat
 
-* Fill configuration files with appropriate values. It involves setting up:
+* Fill configuration files with appropriate values.
+  It involves setting up following configuration file in `/etc/mfs` directory:
  - mfsmetalogger.cfg file
     - Metalogger config. Ref: `$ man mfsmetalogger.cfg`
 
- Sample configuration files can be found in /etc/mfs/*.dist
+ Sample configuration files can be found in `/etc/mfs/*.dist`
 
  For our example configuration, mfsmetalogger.cfg may remain unchanged.
 
-* Allow metalogger to be run as service by editing /etc/default/lizardfs-metalogger file:
+* Add mfsmaster entry to `/etc/hosts`, as in chunkserver steps.
+
+* Allow metalogger to be run as service by editing `/etc/default/lizardfs-metalogger` file:
 
   `LIZARDFSMETALOGGER_ENABLE=true`
 
 * Run your metalogger
 
-  `service lizardfs-metalogger start`
+  `$ service lizardfs-metalogger start`
 
 # Cgi server installation
 
@@ -178,13 +195,21 @@ Follow the instructions from http://lizardfs.com/download/
 
  `$ yum install lizardfs-cgiserv` for CentOS/RedHat
 
-* Set mfsmaster host in /etc/hosts file. For our example configuration it would be:
+* Set mfsmaster host in `/etc/hosts` file. For our example configuration it would be:
 
   `192.168.16.100 mfsmaster`
 
+* Allow cgi-server to be run as service by editing `/etc/default/lizardfs-cgiserv` file:
+
+  `LIZARDFSCGISERV_ENABLE=true`
+
+* Run your cgi-server
+
+  `service lizardfs-cgiserv start`
+
 * Web interface is now available.
 
-  Assuming that lizardfs-cgiserv is installed on machine 192.168.10.11, you can access LizardFS panel at http://192.168.10.11:9425
+  Assuming that lizardfs-cgiserv is installed on machine `192.168.10.11`, you can access LizardFS panel at `http://192.168.10.11:9425/mfs.cgi?masterhost=mfsmaster`
 
 # Connecting clients to LizardFS installation
 
@@ -196,14 +221,14 @@ Follow the instructions from http://lizardfs.com/download/
 
  `$ yum install lizardfs-client` for CentOS/RedHat
 
-* Set mfsmaster host in /etc/hosts file. For our example configuration it would be:
+* Set mfsmaster host in `/etc/hosts` file. For our example configuration it would be:
 
   `192.168.16.100 mfsmaster`
 
 * Create a mountpoint:
   ```
-  mkdir /mnt/lizardfs
-  mfsmount /mnt/lizardfs
+  $ mkdir /mnt/lizardfs
+  $ mfsmount /mnt/lizardfs
    ```
 
 * That's it.
@@ -222,6 +247,6 @@ Follow the instructions from http://lizardfs.com/download/
 
 * See variety of options by running those commands:
 
- `$ lizardfs-probe -h` - soon to be obsolete
+ `$ man lizardfs-probe` or `$ lizardfs-probe -h` - soon to be obsolete
 
- `$ lizardfs-admin -h` - soon to be released
+ `$ man lizardfs-admin` or `$ lizardfs-admin -h` - soon to be released
