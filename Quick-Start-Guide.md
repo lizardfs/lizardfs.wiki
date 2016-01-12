@@ -3,7 +3,7 @@
 # Configurations
 
 You can find example configurations in LizardFS whitepaper:
-http://lizardfs.com/wp-content/uploads/2014/04/LizardFS_whitepaper_2014.pdf
+https://lizardfs.com/wp-content/uploads/2015/09/LizardFS_WhitePaper_Eng_v3.pdf
 
 Important notes:
  - Master server works best on a dedicated machine, preferably with SSD drive
@@ -247,6 +247,4 @@ Follow the instructions from http://lizardfs.com/download/
 
 * See variety of options by running those commands:
 
- `$ man lizardfs-probe` or `$ lizardfs-probe -h` - soon to be obsolete
-
- `$ man lizardfs-admin` or `$ lizardfs-admin -h` - soon to be released
+ `$ man lizardfs-admin` or `$ lizardfs-admin -h`
