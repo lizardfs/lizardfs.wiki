@@ -7,12 +7,17 @@
 * debug: logs in Windows client
 * improved interaction with old chunkservers and mounts
 * fixes:
- * chunkserver: deny replication during scan
+ * chunkserver: deny replication during scan [#349][]
  * chunkserver: atomic replication
  * chunkserver: sending proper error codes to master
  * global file locks disabled by default
- * master: proper handling of replication limits
- * chunkserver: removed use of splice system call
+ * master: proper handling of replication limits [#367][]
+ * chunkserver: removed use of splice system call [#378][]
+
+[#349]: https://github.com/lizardfs/lizardfs/issues/349
+[#367]: https://github.com/lizardfs/lizardfs/issues/367
+[#378]: https://github.com/lizardfs/lizardfs/issues/378
+
 
 # 3.9.8
  * master: reduce memory usage
