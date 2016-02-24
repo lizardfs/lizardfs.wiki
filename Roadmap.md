@@ -18,3 +18,4 @@
  * master: reduce memory usage
  * master: possibility to store names on disk (reduce memory usage)
  * performance: sorting chunkservers by load
+ * minimal goal setting (proof of concept)
