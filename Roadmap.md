@@ -1,12 +1,11 @@
 # 3.9.6
 * erasure codes
-* Rework of engine responsible for reading chunks.
+* rework of engine responsible for reading chunks
 * quota on directory
-* ACL + SG for NTFS
-* Performance: FIX: write BUG aka miracle patch
-* Performance: read ahead
+* ACL + secondary groups support
+* Performance: readahead
 * Debug: Logs in Windows client
-* Improved interaction with old chunkservers and mounts
+* improved interaction with old chunkservers and mounts
 * Many bug fixes
  * Chunkserver: Deny replication during scan
  * Chunkserver: Atomic replication
