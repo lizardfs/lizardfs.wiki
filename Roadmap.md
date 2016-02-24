@@ -4,7 +4,7 @@
 * per directory quotas
 * ACL + secondary groups support
 * performance: readahead
-* debug: Logs in Windows client
+* debug: logs in Windows client
 * improved interaction with old chunkservers and mounts
 * fixes:
  * chunkserver: deny replication during scan
