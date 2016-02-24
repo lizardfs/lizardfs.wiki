@@ -1,20 +1,20 @@
 # 3.9.6
 * erasure codes
 * rework of engine responsible for reading chunks
-* quota on directory
+* per directory quotas
 * ACL + secondary groups support
-* Performance: readahead
-* Debug: Logs in Windows client
+* performance: readahead
+* debug: Logs in Windows client
 * improved interaction with old chunkservers and mounts
-* Many bug fixes
- * Chunkserver: Deny replication during scan
- * Chunkserver: Atomic replication
- * Chunkserver: Sending proper error code to master (instead of error success) 
- * Global file locks disabled by default
- * Master: Proper handling of replication limits
- * Chunkserver: Remove use of splice function.
+* Fixes
+* chunkserver: deny replication during scan
+* chunkserver: atomic replication
+* chunkserver: sending proper error codes to master
+* global file locks disabled by default
+* master: proper handling of replication limits
+* chunkserver: removed use of splice system call
 
 # 3.9.8
- * Master: Reduce memory usage
- * Master: Posiibility to store names on disk (reduce memory usage)
- * Performance: Chunkservers by load
+ * master: reduce memory usage
+ * master: possibility to store names on disk (reduce memory usage)
+ * performance: sorting chunkservers by load
