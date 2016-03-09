@@ -1,9 +1,7 @@
-# 3.9.6
+# 3.10.0
 * erasure codes
 * rework of engine responsible for reading chunks
 * per directory quotas
-* ACL + secondary groups support
-* performance: readahead
 * debug: logs in Windows client
 * improved interaction with old chunkservers and mounts
 * fixes:
@@ -18,8 +16,11 @@
 [#367]: https://github.com/lizardfs/lizardfs/issues/367
 [#378]: https://github.com/lizardfs/lizardfs/issues/378
 
+# 3.10.2
+ * ACL + secondary groups support
+ * performance: readahead
 
-# 3.9.8
+# 3.12.0
  * master: reduce memory usage
  * master: possibility to store names on disk (reduce memory usage)
  * performance: sorting chunkservers by load
