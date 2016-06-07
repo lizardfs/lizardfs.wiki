@@ -31,7 +31,7 @@ Follow steps below to run the desired configuration on your machines.
 Follow the instructions from http://lizardfs.com/download/  
   
 **Important note:**  
-In case you download LizardFS from Debian repository, be aware of the differences in paths and directory names:
+In case you download LizardFS from official Debian/Ubuntu repository, be aware of the differences in paths and directory names:
 * Configuration files directory is `/etc/lizardfs` instead of `/etc/mfs`
 * Sample configuration files can be found in `/usr/share/doc/lizardfs-master/examples`  
 
