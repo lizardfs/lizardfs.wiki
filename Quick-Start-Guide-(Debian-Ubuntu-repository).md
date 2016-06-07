@@ -26,18 +26,6 @@ Simple example for the purposes of this guide:
 
 Follow steps below to run the desired configuration on your machines.
 
-# Add LizardFS packages to your repository
-
-Follow the instructions from http://lizardfs.com/download/  
-  
-**Important note:**  
-In case you download LizardFS from official Debian/Ubuntu repository, be aware of the differences in paths and directory names:
-* Configuration files directory is `/etc/lizardfs` instead of `/etc/mfs`
-* Data directory is in `/var/lib/lizardfs` instead of `/var/lib/mfs`
-* Sample master configuration files can be found in `/usr/share/doc/lizardfs-master/examples`
-* Sample chunkserver configuration files can be found in `/usr/share/doc/lizardfs-chunkserver/examples`
-* Sample metalogger configuration files can be found in `/usr/share/doc/lizardfs-metalogger/examples`  
-
 # Master server installation
 
 * Install master server package:
@@ -49,7 +37,7 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
 
 * Fill configuration files with appropriate values.
 
- It involves setting up following configuration files in `/etc/mfs` directory:
+ It involves setting up following configuration files in `/etc/lizardfs` directory:
  - mfsmaster.cfg file
     - Master config. Ref: `$ man mfsmaster.cfg`
  - mfsexports.cfg file
@@ -59,13 +47,13 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
  - mfstopology.cfg file [optional]
     - LizardFS network topology definitions. Ref: `$ man mfstopology.cfg`
 
- Sample configuration files can be found in `/etc/mfs/*.dist`
+ Sample configuration files can be found in `/usr/share/doc/lizardfs-master/examples`
 
-* Prepare data directory `/var/lib/mfs` 
+* Prepare data directory `/var/lib/lizardfs` 
 
  Create empty metadata.mfs file.
 
-  `$ cp /var/lib/mfs/metadata.mfs.empty /var/lib/mfs/metadata.mfs`
+  `$ cp /var/lib/lizardfs/metadata.mfs.empty /var/lib/lizardfs/metadata.mfs`
 
  Data directory will contain all changelogs and metadata files of your installation.
 
@@ -78,14 +66,9 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
 
    `192.168.18.0/24    /    rw,alldirs,maproot=0`
 
-* In order to use lizardfs-master as a service (recommended), do either:
-  * edit /etc/default/lizardfs-master file and set:  
-     `LIZARDFSMASTER_ENABLE=true`  
+* In order to use lizardfs-master as a service (recommended), run:  
 
-   **OR**
-   
-  * In case your system distribution uses systemd, run command:  
-     `$ systemctl enable lizardfs-master`
+   `$ systemctl enable lizardfs-master`
 
 * Now you can launch LizardFS master daemon:
 
@@ -111,13 +94,13 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
 
 * Fill configuration files with appropriate values.
 
- It involves setting up following configuration files in `/etc/mfs` directory:
+ It involves setting up following configuration files in `/etc/lizardfs` directory:
  - mfschunkserver.cfg file
     - Chunk server config. Ref: `$ man mfschunkserver.cfg`
  - mfshdd.cfg file
     - Hard drive locations. Ref: `$ man mfshdd.cfg`
 
- Sample configuration files can be found in `/etc/mfs/*.dist`
+ Sample configuration files can be found in `/usr/share/doc/lizardfs-chunkserver/examples`
 
   By default, chunk server uses "mfsmaster" host as LizardFS master's address. It is advised to set
   it up in `/etc/hosts` file. For example configuration mentioned at the top, `/etc/hosts` should include this line:
@@ -133,22 +116,16 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
   /mnt/chunk2
   ```
 
-  Remember that chunk servers are run as user **mfs**, so directories above need appropriate permissions:  
-  (chunk servers run as user **lizardfs** if downloaded from official Debian/Ubuntu repository)
+  Remember that chunk servers are run as user **lizardfs**, so directories above need appropriate permissions:  
+
   ```
-  $ chown -R mfs:mfs /mnt/chunk1
-  $ chown -R mfs:mfs /mnt/chunk2
+  $ chown -R lizardfs:lizardfs /mnt/chunk1
+  $ chown -R lizardfs:lizardfs /mnt/chunk2
   ```
 
-* Allow chunk server to be run as a service
+* Allow chunk server to be run as a service:  
 
-  * It can be achieved by editing `/etc/default/lizardfs-chunkserver` file:  
-     `LIZARDFSCHUNKSERVER_ENABLE=true`
-
-   **OR**
-   
-  * In case your system distribution uses systemd, run command:  
-     `$ systemctl enable lizardfs-chunkserver`  
+  `$ systemctl enable lizardfs-chunkserver`  
 
 * Type
 
@@ -180,24 +157,18 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
  `$ yum install lizardfs-metalogger` for CentOS/RedHat
 
 * Fill configuration files with appropriate values.
-  It involves setting up following configuration file in `/etc/mfs` directory:
+  It involves setting up following configuration file in `/etc/lizardfs` directory:
  - mfsmetalogger.cfg file
     - Metalogger config. Ref: `$ man mfsmetalogger.cfg`
 
- Sample configuration files can be found in `/etc/mfs/*.dist`
+ Sample configuration files can be found in `/usr/share/doc/lizardfs-metalogger/examples`
 
  For our example configuration, mfsmetalogger.cfg may remain unchanged.
 
 * Add mfsmaster entry to `/etc/hosts`, as in chunkserver steps.
 
-* Allow metalogger to be run as service  
-
-  * It can be achieved by editing `/etc/default/lizardfs-metalogger` file:  
-     `LIZARDFSMETALOGGER_ENABLE=true`
-
-   **OR**
-   
-  * In case your system distribution uses systemd, run command:  
+* Allow metalogger to be run as service:  
+  
      `$ systemctl enable lizardfs-metalogger`  
 
 * Run your metalogger
@@ -218,14 +189,8 @@ In case you download LizardFS from official Debian/Ubuntu repository, be aware o
 
   `192.168.16.100 mfsmaster`
 
-* Allow cgi-server to be run as service  
+* Allow cgi-server to be run as service:  
 
-  * It can be done by editing `/etc/default/lizardfs-cgiserv` file:  
-     `LIZARDFSCGISERV_ENABLE=true`
-
-   **OR**
-   
-  * In case your system distribution uses systemd, run command:  
      `$ systemctl enable lizardfs-cgiserv`  
 
 * Run your cgi-server
