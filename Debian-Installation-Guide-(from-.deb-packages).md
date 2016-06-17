@@ -168,7 +168,7 @@
 
 * Install cgi package:  
 
- `$ dpkg -i lizardfs-cgi_*.deb  
+ `$ dpkg -i lizardfs-cgi_*.deb`  
 
   if installing package fails due to dependency problems, run:  
 
@@ -176,7 +176,7 @@
 
 * Install cgi-server package:  
 
- `$ dpkg -i lizardfs-cgiserv_*.deb  
+ `$ dpkg -i lizardfs-cgiserv_*.deb`  
 
   if installing package fails due to dependency problems, run:  
 
@@ -204,7 +204,7 @@
 
 * Install client package:
 
- `$ dpkg -i lizardfs-client_*.deb  
+ `$ dpkg -i lizardfs-client_*.deb`  
 
   if installing package fails due to dependency problems, run:  
 
@@ -231,7 +231,7 @@
 
 * Install administration tools package:  
 
- `$ dpkg -i lizardfs-adm_*.deb  
+ `$ dpkg -i lizardfs-adm_*.deb`  
 
   if installing package fails due to dependency problems, run:  
 
