@@ -1,16 +1,18 @@
 # Required packages
 
-* List of packages required to complete this guide (version _3.10.0_amd64 as an example):
+* List of packages required to complete this guide (version _3.10.0_amd64 as an example):  
+
  ```
- lizardfs-common_3.10.0_amd64.deb  
- lizardfs-master_3.10.0_amd64.deb  
- lizardfs-metalogger_3.10.0_amd64.deb  
- lizardfs-chunkserver_3.10.0_amd64.deb  
- lizardfs-cgi_3.10.0_amd64.deb  
- lizardfs-cgiserv_3.10.0_amd64.deb 
- lizardfs-client_3.10.0_amd64.deb  
- lizardfs-adm_3.10.0_amd64.deb  
+ lizardfs-common_3.10.0_amd64.deb
+ lizardfs-master_3.10.0_amd64.deb
+ lizardfs-metalogger_3.10.0_amd64.deb
+ lizardfs-chunkserver_3.10.0_amd64.deb
+ lizardfs-cgi_3.10.0_amd64.deb
+ lizardfs-cgiserv_3.10.0_amd64.deb
+ lizardfs-client_3.10.0_amd64.deb
+ lizardfs-adm_3.10.0_amd64.deb
  ```
+
 # Master server installation
 
 * Install lizardfs-common package first as it is required by master:
