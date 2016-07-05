@@ -1,3 +1,29 @@
+# Configurations
+
+You can find example configurations in LizardFS whitepaper:
+https://lizardfs.com/wp-content/uploads/2015/09/LizardFS_WhitePaper_Eng_v3.pdf
+
+Important notes:
+ - Master server works best on a dedicated machine, preferably with SSD drive
+ - Chunk server works best with at least one dedicated disk
+ - **Do not put a metalogger on the same machine as the master server, it doesn't make your metadata any safer. Metaloggers are completely optional, though ;)**
+ - It is fine, however, to install a metalogger along with a chunk server
+ - Increase your data safety by using shadow master servers
+
+
+Simple example for the purposes of this guide:
+
+| Quantity  | Resource        | IP Address       | Comment  |
+| ----------|:--------------- |:----------------:|:---------|
+| 1x        | master server   | 192.168.16.100   |          |
+| 3x        | chunk server    | 192.168.16.10-12 |          |
+| 1x        | shadow master   | 192.168.16.101   |          |
+| 1x        | metalogger      | 192.168.16.10    | Coexists with chunk server 1 |
+| 1x        | cgi server      | 192.168.16.11    | Coexists with chunk server 2 |
+| ...       | clients         | 192.168.18.*     |          |
+
+Follow steps below to run the desired configuration on your machines.
+
 # Required packages
 
 * List of packages required to complete this guide (version _3.10.0_amd64 as an example):  
