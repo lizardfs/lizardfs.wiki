@@ -1,0 +1,10 @@
+# Introduction
+This page is an unofficial list of wishlist items people have submitted for LizardFS 5.
+
+If you want to add an item to this list
+* create an issue in the LizardFS repo in the format "Wishlist 5.x - Short description"
+* Add a detailed description as the comment
+* Link to the issue on this page
+
+# The list
+[Multimaster Replication](https://github.com/lizardfs/lizardfs/issues/467)
