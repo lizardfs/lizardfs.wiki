@@ -7,4 +7,6 @@ If you want to add an item to this list
 * Link to the issue on this page
 
 # The list
-[Multimaster Replication](https://github.com/lizardfs/lizardfs/issues/467)
+* [Multimaster Replication](https://github.com/lizardfs/lizardfs/issues/467)
+* [Sharding](https://github.com/lizardfs/lizardfs/issues/468)
+* [Georeplication and Edge Caching](https://github.com/lizardfs/lizardfs/issues/469)
