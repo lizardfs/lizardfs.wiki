@@ -11,3 +11,4 @@ If you want to add an item to this list
 * [Sharding](https://github.com/lizardfs/lizardfs/issues/468)
 * [Georeplication and Edge Caching](https://github.com/lizardfs/lizardfs/issues/469)
 * [NFS v4.1](https://github.com/lizardfs/lizardfs/issues/470)
+* [REST service](https://github.com/lizardfs/lizardfs/issues/471)
