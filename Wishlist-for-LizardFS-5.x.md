@@ -13,3 +13,4 @@ If you want to add an item to this list
 * [NFS v4.1](https://github.com/lizardfs/lizardfs/issues/470)
 * [REST service](https://github.com/lizardfs/lizardfs/issues/471)
 * [Multithreading](https://github.com/lizardfs/lizardfs/issues/476)
+* [Chunk Prefetching / Multi-Fetching](https://github.com/lizardfs/lizardfs/issues/481)
