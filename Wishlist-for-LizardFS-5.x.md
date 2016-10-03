@@ -14,3 +14,4 @@ If you want to add an item to this list
 * [REST service](https://github.com/lizardfs/lizardfs/issues/471)
 * [Multithreading](https://github.com/lizardfs/lizardfs/issues/476)
 * [Chunk Prefetching / Multi-Fetching](https://github.com/lizardfs/lizardfs/issues/481)
+* [Support different allocation strategies](https://github.com/lizardfs/lizardfs/issues/488)
