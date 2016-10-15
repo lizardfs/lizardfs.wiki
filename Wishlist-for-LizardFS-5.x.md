@@ -15,3 +15,4 @@ If you want to add an item to this list
 * [Multithreading](https://github.com/lizardfs/lizardfs/issues/476)
 * [Chunk Prefetching / Multi-Fetching](https://github.com/lizardfs/lizardfs/issues/481)
 * [Support different allocation strategies](https://github.com/lizardfs/lizardfs/issues/488)
+* [Kubernetes native volume support](https://github.com/lizardfs/lizardfs/issues/486)
