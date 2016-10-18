@@ -1,7 +1,7 @@
 If you want to improve LizardFS, we are **happy to accept your changes**. You should use GitHub _Pull Requests_ to make your changes available for review. You can read [here](https://help.github.com/articles/using-pull-requests/) how to use them.
 
 There are some **rules** which we enforce for this repository:
-* We keep the `master` stable enough to **pass all our tests**. If your change is spitted into many commits, each of them should be complete enough not to break any of them.
+* We keep the `master` stable enough to **pass all our tests**. If your change is split into many commits, each of them should be complete enough not to break any of them.
 * We do strive to maintain **backward compatibility**. Changes which make existing installations break during an upgrade, won't be accepted.
 * **Your changes most probably will be rebased** to the top of the `master` before being pushed to the repository. This makes the git tree simpler if there is no important reason to add any branches and merges there.
 * We document all the changes in **commit messages**. Please make you commit messages consistent with the rest of git log. Especially:
