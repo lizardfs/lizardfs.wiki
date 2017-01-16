@@ -13,6 +13,7 @@ servers is as easy as adding a new one.
 ## Other sources of information
 
 * The community page with Forum, Documentation links, Help links and other usefull stuff is at http://www.lizardfs.org/
+* Commercial Support is available at http://www.lizardfs.com/
 * More information about features provided by LizardFS can be found in the [**LizardFS Whitepaper**](https://lizardfs.com/wp-content/uploads/2015/09/LizardFS_WhitePaper_Eng_v3.pdf).
 * You can receive release announcements, ask questions and take part in discussion using an official **mailing list**: http://sourceforge.net/p/lizardfs/mailman/lizardfs-users/
 * There is an **IRC channel** available, try `#lizardfs` on FreeNode.
