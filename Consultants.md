@@ -15,7 +15,7 @@ Countries in which there is a listed _LizardFS_ consultant:
 #### [Libre Solutions Pty Ltd](https://raid6.com.au/)
 
 __Location__: Sydney, NSW 2232, Australia  
-__Phone__: +61-2-8517-2526  
+__Phone__: +61-2-9157-0376
 __Email__: admin@raid6.com.au  
 
 ---
