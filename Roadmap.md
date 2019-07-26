@@ -25,3 +25,6 @@
  * master: possibility to store names on disk (reduce memory usage)
  * performance: sorting chunkservers by load
  * minimal goal setting (proof of concept)
+
+# 3.13.0
+ * mainly fixing various types of reported bugs
